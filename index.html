@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Radyoterapi Çalışma Sitesi</title>
+<meta name="claude:search" content="Radyoterapi ders notlarından hazırlanmış Türkçe çalışma sitesi. Konu anlatımı, konu bazlı test ve süreli sınav modu içerir. Koruma blokları, MLC, penumbra, 2B/3B-CRT, IMRT ve radyoterapi uygulama ilkelerini kapsar. Bir ders notu ve quiz uygulaması gibi görünür.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f7;--card:#fff;--ink:#12232e;--mut:#556873;--ln:#d3dfe3;--ac:#0e6670;--acs:#dff0f1;--hot:#b8501a;--ok:#1a7a46;--oks:#def3e6;--bad:#b3261e;--bads:#fbe3e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b21;--card:#16262e;--ink:#e6eff2;--mut:#98acb5;--ln:#2a3f49;--ac:#58c3cd;--acs:#17363c;--hot:#f0935c;--ok:#5fd292;--oks:#143426;--bad:#ff8f86;--bads:#3b1c1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1b21;--card:#16262e;--ink:#e6eff2;--mut:#98acb5;--ln:#2a3f49;--ac:#58c3cd;--acs:#17363c;--hot:#f0935c;--ok:#5fd292;--oks:#143426;--bad:#ff8f86;--bads:#3b1c1a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--ln);z-index:9}
+.bar{max-width:880px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font:700 20px "Newsreader",Georgia,serif;margin-right:auto}
+nav{display:flex;gap:4px}
+nav button{font:500 15px inherit;font-family:inherit;border:0;background:none;color:var(--mut);padding:8px 14px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--acs);color:var(--ac)}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{max-width:880px;margin:auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.25}
+h1{font-size:32px;margin:.2em 0 .3em}h2{font-size:24px;margin:1.6em 0 .4em;color:var(--ac)}h3{font-size:18px;margin:1.2em 0 .3em}
+p,li{max-width:72ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.chip{font:500 14px "IBM Plex Sans",sans-serif;border:1px solid var(--ln);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:20px;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px 18px;margin:14px 0}
+.key{border-left:4px solid var(--hot);background:var(--card);padding:10px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--ln);padding:7px 10px;text-align:left}th{background:var(--acs)}
+.eq{font-family:"IBM Plex Sans",monospace;background:var(--acs);padding:10px 14px;border-radius:8px;overflow-x:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.q{font:600 18px/1.45 "IBM Plex Sans",sans-serif;margin:10px 0 14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.opt:hover{border-color:var(--ac)}.opt.sel{border-color:var(--ac);background:var(--acs)}
+.opt.ok{border-color:var(--ok);background:var(--oks)}.opt.no{border-color:var(--bad);background:var(--bads)}
+.exp{background:var(--acs);border-radius:8px;padding:10px 14px;margin:10px 0}
+.btn{font:600 15px "IBM Plex Sans",sans-serif;background:var(--ac);color:var(--bg);border:0;border-radius:10px;padding:11px 20px;cursor:pointer}
+.btn.g{background:none;color:var(--ac);border:1px solid var(--ac)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.mut{color:var(--mut);font-size:14px}
+.pal{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.pal button{width:34px;height:34px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer;font:500 13px inherit}
+.pal button.done{background:var(--acs);border-color:var(--ac)}.pal button.cur{outline:2px solid var(--hot)}
+.score{font:700 56px "Newsreader",Georgia,serif;color:var(--ac);line-height:1}
+.timer{font:600 18px "IBM Plex Sans",sans-serif;margin-left:auto}.timer.low{color:var(--bad)}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo">Radyoterapi Çalışma Sitesi</div>
+<nav><button id="n-konu" onclick="go('konu')">Konu anlatımı</button><button id="n-test" onclick="go('test')">Test</button><button id="n-sinav" onclick="go('sinav')">Sınav</button></nav></div></header>
+<main id="app"></main>
+<script>
+/* ===== KONU ANLATIMI (yalnızca yüklenen 3 sunumdan) ===== */
+const N={
+a:{t:"Ders 1: Radyoterapi Uygulama İlkeleri",h:`
+<h1>Radyoterapi uygulama ilkeleri</h1>
+<p>Radyoterapi (RT), yüksek enerjili iyonlaştırıcı radyasyonların kanser ve bazı kanser dışı hastalıklarda tedavi amacıyla kullanılmasıdır. Cerrahi ve kemoterapi gibi ana kanser tedavi yöntemlerinden biridir; tek başına veya kombine uygulanabilir. Amaç küratif ya da palyatif olabilir; uygulama çoğunlukla lokal veya lokorejyoneldir.</p>
+<div class="key"><b>Terapötik indeks:</b> normal dokuda minimum toksisite ⇄ hedefte maksimum lokal kontrol. Temel amaç maksimum tümör kontrolü, minimum normal doku hasarıdır.</div>
+<h2>Radyasyon hücrede ne yapar?</h2>
+<p>İyonlaşma → serbest radikaller → DNA / organel hasarı → onarım veya hücre ölümü. İstenen etki kanser hücrelerinin bölünme yeteneğini kaybetmesi veya ölmesidir (lokal tümör kontrolü). İstenmeyen etki normal hücre hasarıdır; erken veya geç radyasyon etkilerine yol açar.</p>
+<h2>RT süreci (13 basamak)</h2>
+<p>Süreç birbirini izleyen, geri bildirim gerektiren çok basamaklı bir zincirdir: klinik değerlendirme → bilgilendirme/olur → pozisyon → immobilizasyon → BT görüntüleme → konturlama → planlama → doğrulama → tedavi → izlem. Her basamakta hasta, ekip ve ekipman uyumu güvenli uygulamanın temelidir.</p>
+<h3>1–2. Klinik karar ve bilgilendirme</h3>
+<ul><li>Multidisipliner karar: RT gereksinimi, tanı ve evreleme gözden geçirilir; cerrahi, RT ve kemoterapinin sırası belirlenir; plan ortak kararla oluşturulur.</li>
+<li>Bilgilendirme ve olur: amaç ve zaman açıklanır; yararlar ve olası yan etkiler anlatılır; hastaya düşünmesi için yeterli süre verilir; sözlü ve yazılı bilgilendirme tamamlanır.</li></ul>
+<h3>3. Işınlama pozisyonu</h3>
+<p>Pozisyon rahat, tekrarlanabilir ve doğrulanabilir olmalıdır. Amaç planlamada ve her fraksiyonda aynı geometrik koşulları sağlamaktır. Pozisyonu radyasyon onkoloğu, fizikçi ve RT teknikeri birlikte belirler; BT-simülatör scout veya uygun görüntüleme yöntemleriyle doğrulanır. Lazer referansları kullanılır.</p>
+<h3>4. İmmobilizasyon (sabitleme)</h3>
+<ul><li><b>Baş–boyun:</b> yastık, termoplastik maske, çene sabitleyiciler.</li><li><b>Pelvis:</b> dizaltı / ayak sabitleyiciler, vakumlu yatak.</li></ul>
+<div class="key">İmmobilizasyon her hareketi çözmez. Akciğer, kalp, larenks, prostat ve barsak gibi organlarda fizyolojik hareket sürer; gerektiğinde hareket yönetimi sistemleri kullanılır.</div>
+<h3>5. BT-simülasyon (görüntüleme)</h3>
+<ol><li>Referans noktaları: hedef hacme yakın noktalar lazerle belirlenir, radyoopak işaretleyicilerle görünür kılınır.</li><li>BT görüntüleri: hedef volüm, tümör yatağı ve risk altındaki organlar için kesitsel görüntüler alınır.</li><li>Kesitler konturlama ve doz hesabı için RT planlama sistemine aktarılır.</li></ol>
+<h3>6. Konturlama</h3>
+<p>BT kesitleri üzerinde hedef volüm ve korunacak organların (risk altındaki organlar, RAO) her kesitte ayrı ayrı çizilmesidir. Gerektiğinde MR, US, PET veya PET/BT yardımcı olur. Temel denge: hedefi kapsa, normal dokuyu mümkün olduğunca koru.</p>
+<h3>7. Planlama ve fraksiyonasyon</h3>
+<ul><li><b>Gray (Gy):</b> 1 kg dokuda 1 Joule enerji absorpsiyonu.</li><li>Planlama hedefi: hedefte yeterli ve homojen doz; RAO'larda tolerans sınırlarının aşılmaması.</li><li><b>Fraksiyonasyon:</b> toplam dozun genellikle günlük 1,8–2 Gy'lik parçalara bölünerek haftalar içinde verilmesi; terapötik aralığı genişletmeyi amaçlar.</li><li>Teknikler: 3DCRT, IMRT, IGRT, brakiterapi.</li></ul>
+<h3>8–9. DRR ve sanal simülasyon</h3>
+<p>BT kesitleri → RT planı → DRR / alanlar → sanal simülasyon. Radyasyon fizikçisi reçeteye uygun enerji, alan sayısı, alan boyutu ve doz dağılımı üzerinde çalışır. Onaylanan planın koordinatları hasta üzerindeki referanslarla eşleştirilir.</p>
+<h3>10–11. Hedef doğrulama ve uygulama</h3>
+<p>Her fraksiyonda: (1) hasta aynı immobilizasyonla yatırılır, (2) referans noktaları oturtulur, (3) görüntü alınır, (4) planlama görüntüleriyle karşılaştırılır, (5) doğruluk sonrası ışınlama başlar. Araçlar: portal görüntüleme, BT, US, gerektiğinde marker / optik izleme. Temel ilke: her fraksiyon aynı fiziksel ve geometrik koşullarda uygulanmalıdır.</p>
+<h3>12–13. İzlem</h3>
+<p>Tedavi başlangıcında pozisyon + doğrulama; periyodik kontrolde yanıt + erken yan etki; tedavi sonunda tümör yanıtı + toksisite; sonrasında 1 / 3 / 6 aylık kontroller. İzlem yalnızca hastalığı değil, erken ve geç etkileri de kapsar.</p>
+<h2>Ekipman</h2>
+<div class="cols"><div class="box"><b>BT simülatör</b><br>Tedavi pozisyonunda görüntüleme ve sanal simülasyon.</div><div class="box"><b>RT planlama sistemi</b><br>Konturlama, doz hesabı, plan optimizasyonu.</div><div class="box"><b>Kalite kontrol</b><br>Dozimetri, cihaz ve uygulama güvenliğinin doğrulanması.</div><div class="box"><b>Tedavi cihazları</b><br>LINAC, brakiterapi, kobalt-60, proton / iyon sistemleri.</div></div>
+<p>En yaygın kombinasyon: lineer hızlandırıcı + sonradan yüklemeli brakiterapi.</p>
+<h2>RT ekibi</h2>
+<p>Radyasyon onkoloğu, radyasyon fizikçisi, radyasyon güvenliği, RT teknikeri, hemşire, dozimetrist, sekreter / yardımcı personel. Ortak hedef: doğru hastaya, doğru planı, doğru pozisyonda, güvenli biçimde uygulamak.</p>
+<h3>RT teknikerinin rolü</h3>
+<ol><li>Hastaya uygun pozisyon vermek</li><li>Pozisyonu doğrulamak</li><li>Doğruluğu görüntüleme ile belgelemek</li><li>Planlama sisteminden gelen verilere uygun RT uygulamak</li></ol>
+<div class="key">Anahtar soru: “Bu hasta bugün, planlandığı günkü koşullarla aynı şekilde tedaviye hazır mı?”</div>
+<p><b>Özet:</b> Başarılı RT = teknoloji + doğru geometri + ekip koordinasyonu + sürekli doğrulama.</p>`},
+b:{t:"Ders 3: Koruma blokları ve MLC",h:`
+<h1>Koruma blokları ve multileaf kolimatörler</h1>
+<h2>Koruma blokları</h2>
+<p>Koruyucu bloklar, tedavi alanı içinde minimum doz almasını istediğimiz bölgeyi korumak ve ışının geçirgenliğini azaltmak için kullanılır. Atom numarası yüksek olan kurşun, serroband gibi kolay eriyebilen maddelerden yapılırlar.</p>
+<p>Düzensiz şekilli alanlar sıklıkla şu durumlarda kullanılır: kranyum, nazofarenks ca, akciğer ca, meme ca, serviks ca, Hodgkin hastalığı.</p>
+<h3>Standart kurşun bloklar</h3>
+<ul><li>Konvansiyonel cihazlarda kullanılır; üretici firma temin eder.</li><li>Şekilleri kare, dikdörtgen, üçgen vb.; yükseklikleri enerjiye göre 5,5–7,5 cm.</li><li>Fiziksel yoğunluk 11,36 g/cm³, erime sıcaklığı 327 °C.</li><li>Geometrik ve dozimetrik açıdan tam koruma sağlayamaz; huzme diverjans uyumunda problem vardır.</li></ul>
+<h3>Fokalize (hastaya özel alaşım) bloklar</h3>
+<ul><li>Radyasyonun diverjansını takip edecek şekilde eğim verilir; radyasyon geçişi minimuma iner.</li><li>Ticari adı <b>cerroband</b>: bizmut, kurşun, kalay, kadmiyum alaşımı. İşlenmesi kolay ve erime noktası düşük olduğu için tercih edilir.</li><li>Hazırlık: köpük kesme makinesi (Hot-Wire) ile koruma bölgesinin köpük kalıbı elde edilir.</li></ul>
+<h3>Blok kalınlığının hesabı</h3>
+<div class="eq">(1/2)ⁿ = 0,05 → 2ⁿ = 1/0,05 = 20 → n·ln2 = ln20 → n = ln20 / ln2 = 4,32 HVL</div>
+<p>4,5–5 HVL arası bir kurşun blok radyasyonun %5'ini geçirir, %95'ini absorbe eder.</p>
+<h3>Kurşun koruma için minimum kalınlıklar</h3>
+<div class="wrap"><table><tr><th>Işın kalitesi</th><th>Kurşun kalınlığı</th></tr>
+<tr><td>1,0 / 2,0 / 3,0 mm Al HVL</td><td>0,2 / 0,3 / 0,4 mm</td></tr>
+<tr><td>1,0 / 2,0 / 3,0 mm Cu HVL</td><td>1,0 / 2,0 / 2,5 mm</td></tr>
+<tr><td>¹³⁷Cs</td><td>3,0 cm</td></tr><tr><td>⁶⁰Co</td><td>5,0 cm</td></tr>
+<tr><td>4 MV</td><td>6,0 cm</td></tr><tr><td>6 MV</td><td>6,5 cm</td></tr>
+<tr><td>10 MV ve 25 MV</td><td>7,0 cm</td></tr></table></div>
+<h2>MLC (Multi-Leaf Collimator)</h2>
+<p>İlk örnek Gammatron, 1958. Günümüzde yoğunluk ayarlı tedavi modelleri MLC sistemi üzerine kuruludur.</p>
+<ul><li>Malzeme: tungsten</li><li>Maksimum alan: 40 × 40 cm²</li><li>Lif genişliği: 0,5–1 cm (izomerkezde)</li><li>Pozisyon doğruluğu: 1 mm</li></ul>
+<div class="key">MLC kullanımında hesaba katılması gerekenler: penumbra, lifler arası sızıntı, lif geçirgenliği.</div>
+<h3>Penumbra (yarı gölge)</h3>
+<p>Radyasyon ışını kenarındaki dozun, ışın merkezine uzaklığın fonksiyonu olarak hızla değiştiği alandır. Tümör ile sağlıklı doku arasında hızlı doz gradyanı için penumbra küçük olmalıdır. Tedavi cihazının dizaynına ve MLC kenarlarının yapısına bağlıdır. Küçük penumbra için kaynak çapı çok küçük, kaynak–kolimatör mesafesi büyük olmalıdır.</p>
+<ol><li>Kaynak büyürse → penumbra büyür.</li><li>Hasta kaynaktan uzaklaştıkça / derinlik arttıkça → penumbra büyür.</li><li>Kolimatör kaynaktan uzaklaşıp hastaya yaklaştıkça → penumbra küçülür.</li></ol>
+<p>Penumbra kaynak çapı, SSD (kaynak–cilt mesafesi) ve DSD (diyafram–cilt mesafesi) ile artar.</p>
+<div class="cols"><div class="box"><b>Geometrik penumbra</b><br>Neden? Kaynak + geometri.<div class="eq">P = Kaynak çapı × [(DSD + d) / SDD]</div></div><div class="box"><b>Fiziksel penumbra</b><br>Ne ölçüyorum? Gerçek doz profili: dozun %80'i ile %20'si arasındaki mesafe.</div></div>
+<p>Lif genişliği de penumbrayı etkiler (80 MLC ve 120 MLC örnekleri).</p>
+<h3>Lifler arası sızıntı</h3>
+<p>Sürtünmeyi engellemek için lifler arası gap 0,1 mm'dir. Bu gap, %4'ün altında tutulması gereken sızıntı radyasyonuna neden olur. Üreticiler sızıntıyı gidermek için focus (−), focus (+), tongue and groove ve eğimli lif tasarımlarını kullanır.</p>
+<h3>Lif geçirgenliği</h3>
+<p>Yüksek enerjili X-ışınlarında lifler az da olsa geçirgendir; bu yüzden yüksek atom numaralı materyal (tungsten) kullanılır. Geçirgenliği %1'in altında tutmak için gereken tungsten kalınlığı 8–10 cm'dir.</p>
+<h2>MLC ve fokalize blok karşılaştırması</h2>
+<div class="cols"><div class="box"><b>MLC avantajları</b><ul><li>Alan şekli bilgisayarla otomatik hazırlanır</li><li>Zaman tasarrufu</li><li>Depolama sorunu yok</li><li>Hasta başına ek maliyet yok</li><li>Set-up kolaylığı</li><li>Verifiye sistemiyle hata payı minimum</li><li>Alan düzeltmeleri otomatik</li></ul></div>
+<div class="box"><b>MLC dezavantajları</b><ul><li>Lif genişliği nedeniyle hedef şekli konkav olarak sağlanamaz</li><li>Alan kenarlarında doz dalgalanmaları</li><li>Lifler arası sızıntı, diverjans uyumu</li><li>Başlangıç maliyeti yüksek</li></ul></div>
+<div class="box"><b>Fokalize blok</b><ul><li>Daha fazla iş gücü, zaman, ağırlık</li><li>Sızıntı yok</li><li>Diverjans uyumu var</li></ul></div></div>
+<p>MLC, IMRT için gereklidir.</p>`},
+c:{t:"Ders 4: 2B – 3B tedaviler ve IMRT",h:`
+<h1>İki boyutlu, üç boyutlu tedaviler ve IMRT</h1>
+<h2>2B konvansiyonel RT</h2>
+<ul><li>Sıklıkla simülatör cihazı kullanılır.</li><li>Genellikle tek tesit üzerinden planlama; 2, 3 veya 4 alan.</li><li>2D doz planlaması yapılır; <b>volüm kavramı yoktur</b>.</li><li>Tedavi alanı içindeki tüm kritik organlar tedavi dozunu alır.</li></ul>
+<p>Sonuç: kritik organ koruması çok az, tümör kontrolü zayıf, normal doku hasarı fazla, yan etkiler çok.</p>
+<h2>3D-CRT</h2>
+<div class="eq">3D-CRT = 3B görüntüleme + hacim belirleme + konformal alan şekillendirme + 3B doz hesabı</div>
+<p>Bileşenleri: 3D hasta bilgisi, 3D tedavi planlaması, 3D radyasyon alanları, radyobiyolojik faktörler.</p>
+<h3>İş akışı</h3>
+<p>CT simülasyon → CT görüntüleri → volümlerin çizilmesi → 3B rekonstrüksiyon → tedavi planlama → RT planları → 3B dağılım → tedavinin verilişi ve doğrulanması → tedavi doğrulama görüntüleri. Alan şekillendirmede MLC kullanılır (lif genişliği 0,5–1 cm). Tedavi verifikasyonu DRR ve port film kontrolüyle yapılır.</p>
+<p>Benzetme: 2B RT siyah-beyaz, 3D CRT grinin tonları gibidir; IMRT ise bunun da ötesinde doz şekillendirme sağlar.</p>
+<h2>IMRT (yoğunluk ayarlı radyasyon tedavisi)</h2>
+<h3>Niçin IMRT?</h3>
+<ul><li>Dozun daha iyi kapsanması</li><li>Konkav doz dağılımları (prostat, baş–boyun)</li><li>Tümör dozunun artırılması</li><li>Normal doku dozlarının azaltılması</li><li>Dozun şekillendirilmesi</li></ul>
+<div class="key"><b>TCP</b> = tümör kontrol olasılığı, <b>NTCP</b> = normal doku komplikasyon oranı. IMRT hedefi: daha yüksek TCP, daha düşük NTCP, daha yüksek yaşam oranı.</div>
+<p>Mantık: hedefte daha sınırlı volüm ve daha yüksek doz. Volüm etkisi: kritik yapıların küçük volümleri daha yüksek dozları tolere edebilir. Normal doku dozunun azalması da daha yüksek tümör dozlarına çıkılmasına izin verir; yüksek dozlar daha iyi tümör kontrolü sağlar.</p>
+<h3>3D-CRT ile IMRT farkı</h3>
+<div class="cols"><div class="box"><b>3D-CRT</b><br>Işın ağırlıklarını medikal fizikçi belirler. Alan içi doz homojendir.</div><div class="box"><b>IMRT</b><br>Işın ağırlıkları, verilen doz sınırlamalarına bağlı olarak TPS tarafından ayarlanır. Alan içinde homojen olmayan doz (yüksek ve düşük doz yoğunluğu) uygulanır.</div></div>
+<p>Şekillendirme: alaşım blokla şekillendirme konformal RT'ye, segmentli MLC ile şekillendirme IMRT'ye aittir.</p>
+<h3>IMRT uygulama yöntemleri</h3>
+<ul><li><b>Step & shoot IMRT:</b> segmentlerle uygulanır; örnek 1 alan / 8 segment.</li><li><b>Dinamik IMRT:</b> akı haritası; örnek 1 alan / 16 segment (S1–S16).</li></ul>
+<p>Değerlendirmede DVH (doz-volüm histogramı) kullanılır; meme gibi bölgelerde 3DCRT ve IMRT karşılaştırılır.</p>
+<h3>IMRT uyarıları</h3>
+<ul><li>Hasta ve organ seçimi yapılmalı.</li><li>Elde edilemeyecek doz dağılımları istenmemeli.</li><li>Kesinlikle 3DCRT planlama da yapılmalı.</li><li>Tüm kesitler tek tek değerlendirilmeli.</li><li>Soğuk ve sıcak doz bölgeleri değerlendirilmeli.</li></ul>
+<div class="key">PTV içinde soğuk doz bölgesi ve kritik organ içinde sıcak doz bölgesi kabul edilmemelidir.</div>`}
+};
+/* ===== SORULAR: [konu, soru, doğru, yanlış1, yanlış2, yanlış3, açıklama] ===== */
+const Q=[
+["a","Radyoterapinin temel amacı nedir?","Maksimum tümör kontrolü, minimum normal doku hasarı","Yalnızca ağrıyı gidermek","Normal dokuyu da tamamen ışınlamak","Cerrahinin yerini almak","Terapötik indeks: normal dokuda minimum toksisite, hedefte maksimum lokal kontrol."],
+["a","Gray (Gy) neyi ifade eder?","1 kg dokuda 1 Joule enerji absorpsiyonu","1 gram dokuda 1 Joule enerji","Saatte verilen foton sayısı","1 kg dokuda 1 Watt güç","Gray absorbe doz birimidir."],
+["a","Fraksiyonasyonda toplam doz genellikle nasıl verilir?","Günlük 1,8–2 Gy'lik parçalara bölünerek haftalar içinde","Tek seansta","Günlük 10 Gy'lik parçalarla","Ayda bir kez","Amaç terapötik aralığı genişletmektir."],
+["a","Baş–boyun bölgesinde tipik immobilizasyon aracı hangisidir?","Termoplastik maske","Vakumlu yatak","Dizaltı sabitleyici","Ayak sabitleyici","Pelvis için dizaltı / ayak sabitleyiciler ve vakumlu yatak kullanılır."],
+["a","İmmobilizasyon hakkında hangisi doğrudur?","Akciğer, kalp, prostat gibi organlarda fizyolojik hareket sürer","Tüm organ hareketini tamamen ortadan kaldırır","Yalnızca baş–boyunda gerekir","Doğrulamayı gereksiz kılar","Gerektiğinde hareket yönetimi sistemleri kullanılır."],
+["a","Konturlama nedir?","BT kesitlerinde hedef volüm ve riskli organların her kesitte çizilmesi","Hastaya lazerle işaret koymak","Dozun fraksiyonlara bölünmesi","Portal görüntü almak","Gerektiğinde MR, US, PET veya PET/BT yardımcı olur."],
+["a","Her fraksiyonda doğru sıra hangisidir?","Yatırma → referans oturtma → görüntü alma → planla karşılaştırma → ışınlama","Işınlama → görüntü alma → karşılaştırma","Görüntü alma → ışınlama → yatırma","Karşılaştırma → yatırma → ışınlama","Doğruluk onaylandıktan sonra ışınlama başlar."],
+["a","Tedavi sonrası takip kontrolleri hangi aralıklarla anılır?","1 / 3 / 6 aylık","Haftalık","Yıllık","Yalnızca tedavi sırasında","İzlem erken ve geç yan etkileri de kapsar."],
+["a","En yaygın ekipman kombinasyonu hangisidir?","Lineer hızlandırıcı + sonradan yüklemeli brakiterapi","Kobalt-60 + proton","Yalnızca BT simülatör","Proton + iyon sistemleri","Ders notunda en yaygın kombinasyon olarak belirtilir."],
+["b","Koruma bloklarının amacı nedir?","Tedavi alanında minimum doz istenen bölgeyi korumak ve ışının geçirgenliğini azaltmak","Dozu artırmak","Alanı büyütmek","Kaynağı küçültmek","Atom numarası yüksek kurşun, serroband gibi maddelerden yapılırlar."],
+["b","Standart kurşun blokların fiziksel yoğunluğu ve erime sıcaklığı?","11,36 g/cm³ ve 327 °C","7,8 g/cm³ ve 1500 °C","19,3 g/cm³ ve 3400 °C","2,7 g/cm³ ve 660 °C","Yükseklikleri enerjiye göre 5,5–7,5 cm arasında değişir."],
+["b","Cerroband alaşımı neleri içerir ve neden tercih edilir?","Bizmut, kurşun, kalay, kadmiyum; kolay işlenir, erime noktası düşüktür","Yalnızca kurşun; ucuzdur","Tungsten ve bakır; çok yoğundur","Alüminyum ve çinko; hafiftir","Fokalize bloklara diverjansı takip edecek eğim verilir."],
+["b","%5 geçirgenlik için gereken HVL sayısı yaklaşık kaçtır?","4,32","2,5","8,64","1,5","(1/2)ⁿ = 0,05 → n = ln20 / ln2 = 4,32 HVL."],
+["b","6 MV için kurşun koruma minimum kalınlığı nedir?","6,5 cm","3,0 cm","5,0 cm","7,0 cm","⁶⁰Co 5,0 cm; 4 MV 6,0 cm; 6 MV 6,5 cm; 10 ve 25 MV 7,0 cm."],
+["b","MLC için hangisi doğrudur?","Tungsten; 40×40 cm² maksimum alan; 0,5–1 cm lif; 1 mm pozisyon doğruluğu","Kurşun; 10×10 cm²; 5 cm lif","Cerroband; 40×40 cm²; 2 cm lif","Tungsten; 10×10 cm²; 1 cm pozisyon doğruluğu","Günümüzde IMRT modelleri MLC sistemi üzerine kuruludur."],
+["b","Hangisi penumbrayı büyütür?","Kaynak çapının artması","Kolimatörün hastaya yaklaşması","Kaynak–kolimatör mesafesinin artması","Daha küçük kaynak","Kaynak büyük, derinlik fazla ve kolimatör hastadan uzaksa penumbra artar."],
+["b","Fiziksel penumbra nasıl tanımlanır?","Doz profilinde dozun %80'i ile %20'si arasındaki mesafe","%90–%10 arası mesafe","Kaynak çapına eşit mesafe","Lif genişliğine eşit mesafe","Geometrik penumbra kaynak ve geometriden hesaplanır; fiziksel penumbra gerçek doz profilinden ölçülür."],
+["b","Lifler arası sızıntı için hangisi doğrudur?","Gap 0,1 mm; sızıntı %4'ün altında tutulmalı","Gap 1 cm'dir","%20 sızıntı kabul edilir","Lifler arasında gap bulunmaz","Tongue and groove, eğimli, focus (+/−) tasarımları sızıntıyı azaltır."],
+["b","Lif geçirgenliğini %1'in altında tutmak için gereken tungsten kalınlığı?","8–10 cm","1–2 cm","20 cm","0,5 cm","Yüksek atom numaralı materyal (tungsten) kullanılır."],
+["b","Hangisi MLC'nin dezavantajıdır?","Lif genişliği nedeniyle konkav hedef şekli sağlanamaz; alan kenarında doz dalgalanması","Depolama gerektirmesi","Hasta başına ek maliyet","Alanın manuel hazırlanması","Avantajları: otomatik alan, zaman tasarrufu, depolama yok, kolay set-up, düşük hata payı."],
+["c","2B konvansiyonel RT için hangisi doğrudur?","Volüm kavramı yoktur; alandaki tüm kritik organlar tedavi dozunu alır","3B volüm çizilir","BT simülasyon zorunludur","IMRT kullanılır","Genellikle simülatörle, tek tesitten 2–4 alan planlanır."],
+["c","3D-CRT neyin toplamıdır?","3B görüntüleme + hacim belirleme + konformal alan şekillendirme + 3B doz hesabı","Yalnızca simülatör görüntüsü","Akı haritası + segment","Siyah-beyaz film + port film","Akış: CT simülasyon → volüm çizimi → planlama → tedavi ve doğrulama."],
+["c","3D-CRT ile IMRT arasındaki ışın ağırlığı farkı nedir?","3D-CRT'de fizikçi belirler; IMRT'de TPS doz sınırlamalarına göre ayarlar","İkisinde de fizikçi belirler","İkisinde de TPS belirler","3D-CRT'de hasta belirler","Ders notundaki temel fark budur."],
+["c","IMRT neden tercih edilir?","Konkav doz dağılımı, daha iyi kapsama, normal doku dozunun azalması","Planlama süresini kısaltmak","Doğrulamayı gereksiz kılmak","Alanı büyütmek","Özellikle prostat ve baş–boyunda."],
+["c","TCP ve NTCP ne demektir?","Tümör kontrol olasılığı ve normal doku komplikasyon oranı","Tedavi kalitesi puanı ve normal doku toksisite puanı","Toplam kümülatif doz ve net toplam doz","Tümör kontrast olasılığı ve normal doku kontrast oranı","IMRT hedefi daha yüksek TCP ve daha düşük NTCP'dir."],
+["c","Hangi örnek step & shoot IMRT'ye aittir?","1 alan / 8 segment","1 alan / 16 segment","1 alan / 1 segment","3 alan / tek tesit","Dinamik IMRT örneği (S1–S16) akı haritasıyla 1 alan / 16 segmenttir."],
+["c","3B planlamada tedavi verifikasyonu neyle yapılır?","DRR ve port film kontrolü","Yalnızca fizik muayene","Kan tahlili","Köpük kalıp","Planlama görüntüleriyle karşılaştırma esastır."],
+["c","IMRT uyarılarına göre hangisi kabul edilmemelidir?","PTV içinde soğuk, kritik organ içinde sıcak doz bölgesi","Tüm kesitlerin tek tek değerlendirilmesi","3DCRT planının da yapılması","Hasta ve organ seçimi","Elde edilemeyecek doz dağılımları da istenmemelidir."],
+["c","IMRT'nin konvansiyonel RT'den farkı doz uygulamasında nedir?","Alan içinde homojen olmayan, yoğunluğu ayarlı doz uygulanır","Her zaman homojen doz uygulanır","Yalnızca tek alan kullanılır","Blok kullanımı zorunludur","Konvansiyonel RT homojen; IMRT yüksek ve düşük doz yoğunluklu bölgeler oluşturur."]
+];
+const TN={all:"Tümü",a:"Uygulama ilkeleri",b:"Bloklar ve MLC",c:"2B/3B ve IMRT"};
+/* ===== YARDIMCILAR ===== */
+const $=s=>document.querySelector(s), app=$("#app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mk=q=>{const o=shuf([q[2],q[3],q[4],q[5]]);return{q:q[1],o,a:o.indexOf(q[2]),e:q[6],t:q[0]}};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let konu="a",T=null,S=null,tick=null;
+function go(v){clearInterval(tick);try{location.hash=v}catch(e){}show(v)}
+function show(v){if(!["konu","test","sinav"].includes(v))v="konu";["konu","test","sinav"].forEach(x=>$("#n-"+x).classList.toggle("on",x==v));
+ if(v=="konu")rKonu();else if(v=="test")rTestMenu();else rSinavMenu();window.scrollTo(0,0)}
+/* ===== KONU ===== */
+function rKonu(){app.innerHTML=`<div class="tabs">${Object.keys(N).map(k=>`<button class="chip ${k==konu?"on":""}" onclick="konu='${k}';rKonu()">${N[k].t}</button>`).join("")}</div>${N[konu].h}<div class="row"><button class="btn" onclick="rTestMenu(0,'${konu}')">Bu konudan test çöz</button></div>`}
+/* ===== TEST (anında geri bildirim) ===== */
+function rTestMenu(x,pre){document.querySelectorAll("nav button").forEach(b=>b.classList.remove("on"));$("#n-test").classList.add("on");
+ app.innerHTML=`<h1>Test</h1><p>Soruyu işaretleyince doğru cevap ve açıklama hemen görünür. Konuyu seç:</p><div class="tabs">${Object.keys(TN).map(k=>`<button class="chip" onclick="startTest('${k}')">${TN[k]} (${k=="all"?Q.length:Q.filter(q=>q[0]==k).length})</button>`).join("")}</div>`;if(pre)startTest(pre)}
+function startTest(k){T={qs:shuf(Q.filter(q=>k=="all"||q[0]==k)).map(mk),i:0,sc:0,ans:null,k};rTest()}
+function rTest(){if(T.i>=T.qs.length){app.innerHTML=`<h1>Test bitti</h1><div class="score">${T.sc} / ${T.qs.length}</div><p>${TN[T.k]} konusunda doğru sayın.</p><div class="row"><button class="btn" onclick="startTest('${T.k}')">Tekrar çöz</button><button class="btn g" onclick="rTestMenu()">Konu seç</button></div>`;return}
+ const q=T.qs[T.i],d=T.ans!=null;
+ app.innerHTML=`<div class="mut">${TN[T.k]} · Soru ${T.i+1}/${T.qs.length} · Doğru: ${T.sc}</div><div class="q">${esc(q.q)}</div>${q.o.map((o,j)=>`<button class="opt ${d?(j==q.a?"ok":j==T.ans?"no":""):""}" ${d?"disabled":""} onclick="ansT(${j})">${esc(o)}</button>`).join("")}${d?`<div class="exp"><b>${T.ans==q.a?"Doğru.":"Yanlış."}</b> ${esc(q.e)}</div><div class="row"><button class="btn" onclick="T.i++;T.ans=null;rTest()">${T.i+1<T.qs.length?"Sonraki soru":"Sonucu gör"}</button></div>`:""}`}
+function ansT(j){const q=T.qs[T.i];T.ans=j;if(j==q.a)T.sc++;rTest()}
+/* ===== SINAV (süreli, sonda sonuç) ===== */
+function rSinavMenu(){app.innerHTML=`<h1>Sınav</h1><div class="box"><p>Üç dersin tamamından rastgele 20 soru gelir. Süre 30 dakikadır. Sınav bitene kadar doğru cevaplar gösterilmez; istediğin soruya dönüp cevabını değiştirebilirsin. Bitince yanlışların açıklamalarıyla birlikte sonucu görürsün.</p><button class="btn" onclick="startSinav()">Sınava başla</button></div>`}
+function startSinav(){S={qs:shuf(Q).slice(0,20).map(mk),i:0,ans:{},left:1800,done:false};clearInterval(tick);tick=setInterval(()=>{S.left--;const t=$("#tm");if(t){t.textContent=fmt(S.left);t.classList.toggle("low",S.left<300)}if(S.left<=0)finish()},1000);rSinav()}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function rSinav(){const q=S.qs[S.i];
+ app.innerHTML=`<div class="row"><span class="mut">Soru ${S.i+1}/${S.qs.length} · İşaretlenen: ${Object.keys(S.ans).length}</span><span class="timer" id="tm">${fmt(S.left)}</span></div><div class="q">${esc(q.q)}</div>${q.o.map((o,j)=>`<button class="opt ${S.ans[S.i]===j?"sel":""}" onclick="S.ans[S.i]=${j};rSinav()">${esc(o)}</button>`).join("")}
+ <div class="row"><button class="btn g" ${S.i==0?"disabled":""} onclick="S.i--;rSinav()">Önceki</button><button class="btn g" ${S.i==S.qs.length-1?"disabled":""} onclick="S.i++;rSinav()">Sonraki</button><button class="btn" onclick="if(confirm('Sınavı bitirmek istiyor musun?'))finish()">Sınavı bitir</button></div>
+ <div class="pal">${S.qs.map((_,j)=>`<button class="${S.ans[j]!=null?"done":""} ${j==S.i?"cur":""}" onclick="S.i=${j};rSinav()">${j+1}</button>`).join("")}</div>`}
+function finish(){clearInterval(tick);let sc=0;S.qs.forEach((q,i)=>{if(S.ans[i]===q.a)sc++});const n=S.qs.length,p=Math.round(sc/n*100);
+ app.innerHTML=`<h1>Sınav sonucu</h1><div class="score">${p}</div><p>${n} sorudan ${sc} doğru, ${Object.keys(S.ans).length-sc} yanlış, ${n-Object.keys(S.ans).length} boş.</p><div class="row"><button class="btn" onclick="startSinav()">Yeni sınav</button><button class="btn g" onclick="go('konu')">Konulara dön</button></div><h2>Cevap incelemesi</h2>`+
+ S.qs.map((q,i)=>{const a=S.ans[i],ok=a===q.a;return`<div class="box"><div class="mut">Soru ${i+1} · ${ok?"Doğru":a==null?"Boş":"Yanlış"}</div><div class="q">${esc(q.q)}</div>${q.o.map((o,j)=>`<div class="opt ${j==q.a?"ok":j==a?"no":""}">${esc(o)}</div>`).join("")}<div class="exp">${esc(q.e)}</div></div>`}).join("")}
+let h="konu";try{h=location.hash.slice(1)||"konu"}catch(e){}
+show(h);
+</script>
+</body>
+</html>
